@@ -28,7 +28,8 @@
     "https://www.fpcivic.org/?p=5615",
     "https://www.fpcivic.org/?p=5621",
     "https://www.fpcivic.org/?p=5644",
-    "https://www.fpcivic.org/?p=5646"
+    "https://www.fpcivic.org/?p=5646",
+    "https://www.fpcivic.org/?p=5655"
   ],
   "episodes": [
     {
@@ -246,6 +247,28 @@
         {
           "label": "October 2026 Outreach Report",
           "url": "https://www.fpcivic.org/october-2026-outreach-report/"
+        }
+      ]
+    },
+    {
+      "post_id": "https://www.fpcivic.org/?p=5655",
+      "title": "Forest Park Civic Association November News",
+      "source_link": "https://www.fpcivic.org/forest-park-civic-association-meeting-november-meeting/",
+      "web_title": "November 2026 FPCA News",
+      "summary": "PR officer vacancy, reduced security patrols $250 each, delivery volunteer calls, family game night & movie night partnership with YMCA, open committee seats, duplex rezoning at 6733 Maple Canyon\u2026",
+      "filename": "forest-park-civic-association-november-2026-news.mp3",
+      "pub_date": "Mon, 30 Nov 2026 15:22:39 GMT",
+      "author": "Lou Bernard",
+      "file_size": 6762668,
+      "generated_at": "2026-12-01T03:30:45.858539+00:00",
+      "digest_sources": [
+        {
+          "label": "NCC Development Committee Report (20261028)",
+          "url": "https://www.fpcivic.org/wordpress/wp-content/uploads/2026/10/NCC_Development_Report_20261028.pdf"
+        },
+        {
+          "label": "November 2026 Outreach Report",
+          "url": "https://www.fpcivic.org/november-2026-outreach-report/"
         }
       ]
     }
