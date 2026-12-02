@@ -156,6 +156,7 @@ whole digest tight (about 650–800 words). Cover every item; don't pad any of t
   - "security and supplemental items" → "supplemental security items".
   - Dates as ordinals: write "July 29th," not "July 29"; "August 1st," not "August 1".
   - Write the Secretary's name as "Lou Bernard" (never "L. Bernard").
+  - Vote tallies in words: "approved sixteen to zero", not "16-0"; "eleven to one to two" for a tally with abstentions.
 
 ## Depth & length (cover everything, but stay tight)
 

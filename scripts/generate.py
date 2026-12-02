@@ -703,7 +703,37 @@ def normalize_for_speech(text: str) -> str:
                   lambda m: f"{_ordinal(m.group(1))} {m.group(2)}", text, flags=re.I)
     # Secretary is Lou Bernard; minutes abbreviate as "L. Bernard".
     text = re.sub(r"\bL\.\s*Bernard\b", "Lou Bernard", text)
+    # Vote tallies: "approved 16-0" -> "approved sixteen to zero" (TTS otherwise says
+    # "sixteen minus zero" or "sixteen zero"). Only when a vote word is nearby, so
+    # ranges like "ages 6-8" or "2026-27" are left alone.
+    text = _VOTE_TALLY_RE.sub(_vote_tally, text)
     return text
+
+
+_DASHES = "-\u2010\u2011\u2012\u2013\u2014"
+_VOTE_WORD = (r"(?:vot\w*|pass\w*|approv\w*|unanimous\w*|tally|tallied|denied|deny|reject\w*"
+              r"|recommend\w*|motion|fail\w*|ayes?|nays?|opposed|in favor|ballots?)")
+# a tally with a vote word up to ~60 characters before it in the sentence, or right after it ("a 16-0 vote")
+_TALLY = rf"(?<![\d.$])(\d{{1,2}}(?:\s*[{_DASHES}]\s*\d{{1,2}}){{1,2}})(?![\d%]|\s*[{_DASHES}]\s*\d)"  # 16-0 or 11-1-2
+_VOTE_TALLY_RE = re.compile(
+    rf"(\b{_VOTE_WORD}\b[^.!?\d]{{0,60}}?){_TALLY}|{_TALLY}(?=(?:\s*[{_DASHES}]?\s*)(?:\w+\s+){{0,1}}{_VOTE_WORD}\b)",
+    re.I)
+_ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+         "fourteen fifteen sixteen seventeen eighteen nineteen").split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def _num_words(n: int) -> str:
+    if n < 20:
+        return _ONES[n]
+    t, o = divmod(n, 10)
+    return _TENS[t] + ("" if o == 0 else "-" + _ONES[o])
+
+
+def _vote_tally(m: re.Match) -> str:
+    pre, tally = (m.group(1), m.group(2)) if m.group(2) is not None else ("", m.group(3))
+    nums = [_num_words(int(n)) for n in re.findall(r"\d+", tally)]
+    return pre + " to ".join(nums)
 
 
 def _ordinal(day: str) -> str:
